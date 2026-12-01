@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070A1A">
+<title>PicksPlay · Agregar lista</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#070A1A;color:#fff;
+       background-image:radial-gradient(circle at 10% -10%,rgba(47,123,255,.28),transparent 55%),radial-gradient(circle at 110% 110%,rgba(0,212,255,.14),transparent 50%)}
+  main{max-width:460px;margin:0 auto;padding:28px 20px 40px}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2F7BFF,#00D4FF);display:grid;place-items:center;font-size:20px}
+  h1{font-size:26px;margin:0;font-weight:900}
+  h1 span{color:#00D4FF}
+  p.sub{color:#C9D2EA;margin:6px 0 22px;font-size:15px;line-height:1.4}
+  .tabs{display:flex;background:#121833;border-radius:30px;padding:4px;margin-bottom:18px}
+  .tabs button{flex:1;border:0;border-radius:26px;padding:11px;font-size:15px;font-weight:700;color:#C9D2EA;background:transparent}
+  .tabs button.on{background:linear-gradient(90deg,#2F7BFF,#00D4FF);color:#fff}
+  label{display:block;font-size:13px;color:#C9D2EA;margin:14px 0 6px}
+  input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid #1A2247;background:#121833;color:#fff;font-size:16px;outline:none}
+  input:focus{border-color:#00D4FF}
+  .send{width:100%;margin-top:24px;padding:16px;border:0;border-radius:30px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(90deg,#2F7BFF,#00D4FF)}
+  .send:disabled{opacity:.6}
+  .msg{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:15px;line-height:1.4;display:none}
+  .ok{display:block;background:rgba(0,212,255,.12);border:1px solid #00D4FF}
+  .err{display:block;background:rgba(255,61,87,.12);border:1px solid #FF3D57}
+  .note{color:#8A96B8;font-size:12px;margin-top:22px;line-height:1.4;text-align:center}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><div class="logo">▶</div><h1>Picks<span>Play</span></h1></div>
+  <p class="sub" id="sub">Escribe los datos de tu lista y tócale <b>Enviar</b>: aparecerá en tu TV en unos segundos.</p>
+
+  <div id="form">
+    <div class="tabs">
+      <button type="button" id="tX" class="on">Xtream Codes</button>
+      <button type="button" id="tM">Enlace M3U</button>
+    </div>
+    <label for="name">Nombre (opcional)</label>
+    <input id="name" placeholder="Ej: TV de la casa" autocomplete="off">
+    <div id="fX">
+      <label for="host">Servidor</label>
+      <input id="host" placeholder="http://servidor.com:8080" inputmode="url" autocapitalize="off" autocomplete="off">
+      <label for="user">Usuario</label>
+      <input id="user" autocapitalize="off" autocomplete="off">
+      <label for="pass">Contraseña</label>
+      <input id="pass" type="password" autocapitalize="off" autocomplete="off">
+    </div>
+    <div id="fM" class="hide">
+      <label for="m3u">Enlace M3U</label>
+      <input id="m3u" placeholder="http://..." inputmode="url" autocapitalize="off" autocomplete="off">
+    </div>
+    <button class="send" id="send">Enviar al TV</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <p class="note">Los datos viajan cifrados directo a tu TV y solo tu TV los puede leer.</p>
+</main>
+<script>
+// Clave y canal vienen en el QR (después del #, nunca se envían a ningún servidor)
+const P = new URLSearchParams(location.hash.slice(1));
+const TOPIC = P.get('t') || '', KEY = P.get('k') || '';
+const $ = id => document.getElementById(id);
+let mode = 'xtream';
+function show(t, cls){ const m=$('msg'); m.className='msg '+cls; m.innerHTML=t; }
+if (!/^[A-Za-z0-9_-]{10,64}$/.test(TOPIC) || !/^[0-9a-f]{64}$/.test(KEY)) {
+  $('form').classList.add('hide');
+  show('Este enlace no es válido. Abre <b>📱 Agregar desde el celular</b> en PicksPlay y vuelve a escanear el código QR.', 'err');
+}
+$('tX').onclick = () => { mode='xtream'; $('tX').className='on'; $('tM').className=''; $('fX').classList.remove('hide'); $('fM').classList.add('hide'); };
+$('tM').onclick = () => { mode='m3u'; $('tM').className='on'; $('tX').className=''; $('fM').classList.remove('hide'); $('fX').classList.add('hide'); };
+
+// ---- ChaCha20 (igual al de la app) + HMAC-SHA256 (paquete "SURCA1:")
+const rotl=(v,c)=>((v<<c)|(v>>>(32-c)))>>>0, u32=(b,o)=>(b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0;
+function block(k,ctr,n){const e=[0x61707865,0x3320646e,0x79622d32,0x6b206574];for(let i=0;i<8;i++)e.push(u32(k,i*4));e.push(ctr>>>0,u32(n,0),u32(n,4),u32(n,8));const s=e.slice();
+ const q=(a,b,c,d)=>{s[a]=(s[a]+s[b])>>>0;s[d]=rotl(s[d]^s[a],16);s[c]=(s[c]+s[d])>>>0;s[b]=rotl(s[b]^s[c],12);s[a]=(s[a]+s[b])>>>0;s[d]=rotl(s[d]^s[a],8);s[c]=(s[c]+s[d])>>>0;s[b]=rotl(s[b]^s[c],7);};
+ for(let i=0;i<10;i++){q(0,4,8,12);q(1,5,9,13);q(2,6,10,14);q(3,7,11,15);q(0,5,10,15);q(1,6,11,12);q(2,7,8,13);q(3,4,9,14);}
+ const o=new Uint8Array(64);for(let i=0;i<16;i++){const v=(s[i]+e[i])>>>0;o[i*4]=v&255;o[i*4+1]=(v>>>8)&255;o[i*4+2]=(v>>>16)&255;o[i*4+3]=(v>>>24)&255;}return o;}
+function chacha(k,n,d){const o=new Uint8Array(d.length);for(let i=0;i<d.length;i+=64){const f=block(k,1+i/64,n);for(let j=0;j<64&&i+j<d.length;j++)o[i+j]=d[i+j]^f[j];}return o;}
+const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+const b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s);};
+async function seal(obj){
+  const key=hex(KEY), nonce=crypto.getRandomValues(new Uint8Array(12));
+  const ct=chacha(key,nonce,new TextEncoder().encode(JSON.stringify(obj)));
+  const mk=await crypto.subtle.importKey('raw',key,{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const data=new Uint8Array(12+ct.length);data.set(nonce);data.set(ct,12);
+  const tag=new Uint8Array(await crypto.subtle.sign('HMAC',mk,data)).slice(0,16);
+  const pkg=new Uint8Array(28+ct.length);pkg.set(nonce);pkg.set(tag,12);pkg.set(ct,28);
+  return 'SURCA1:'+b64(pkg);
+}
+
+$('send').onclick = async () => {
+  const v = id => $(id).value.trim();
+  const o = {v:1, type:mode, name:v('name')};
+  if (mode==='xtream'){ o.host=v('host'); o.user=v('user'); o.pass=v('pass');
+    if(!o.host||!o.user||!o.pass) return show('Completa servidor, usuario y contraseña.','err');
+  } else { o.m3u=v('m3u'); if(!/^https?:\/\//i.test(o.m3u)) return show('Escribe un enlace M3U que empiece por http.','err'); }
+  $('send').disabled=true; show('Enviando…','ok');
+  try{
+    const r = await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:await seal(o)});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    $('form').classList.add('hide');
+    show('✓ <b>Enviado.</b> Mira tu TV: la lista aparece en unos segundos.','ok');
+  }catch(e){ $('send').disabled=false; show('No se pudo enviar ('+e.message+'). Revisa el internet del celular e intenta otra vez.','err'); }
+};
+</script>
+</body>
+</html>
