@@ -670,6 +670,17 @@
       "titulo": "Ferias y Fiestas 2026",
       "items": [
         {
+          "nombre": "Fiestas patronales 2026 · Actividades recreativas tradicionales",
+          "tipo": "nota",
+          "imagen": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/simititv-img/fiestas-actividades-13-14dic.jpg",
+          "color": "#BE123C",
+          "etiqueta": "13-14 DIC",
+          "detalle": "13 y 14 de diciembre · Alcaldía de Simití e IMDERMITI",
+          "descripcion": "En honor a Nuestra Señora de la Original. DOMINGO 13: 7:00 a. m. Canotaje por parejas (categoría abierta), de la Isla de Napo a La Playita · 8:00 a. m. Concurso de natación (mayores de 18), de la ciénaga a La Playita. LUNES 14: 8:00 a. m. Carrera de encostalados por relevos (Boulevard Alcaldía) · 8:15 Encostalados niños 7 a 9 años · 8:30 Carrera de obstáculos niños 10 a 13 · 8:45 Carrera de morrocoy · 9:00 Carrera de timbos 100 m · 9:30 Carrera de poncheras mujeres · 10:00 Concurso Mete Gol (mayores de 18) · 10:30 Concurso de la arepa simiteña · 10:45 Concurso del que coma más espaguetis (14 a 17 años) · 11:00 Vara de premio (mayores de 18) · 11:10 Concurso de atarraya (categoría abierta) · 1:00 p. m. Recorrido de la Gigantona. Inscripciones abiertas en la Casa de la Cultura Rafael Núñez hasta el 11 de diciembre.",
+          "hasta": "2026-12-14",
+          "whatsapp": "573052577821"
+        },
+        {
           "nombre": "Ferias y Fiestas de Simití 2026",
           "tipo": "nota",
           "color": "#BE123C",
