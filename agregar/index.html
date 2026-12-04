@@ -35,6 +35,12 @@
   <div class="brand"><div class="logo">▶</div><h1>Picks<span>Play</span></h1></div>
   <p class="sub" id="sub">Escribe los datos de tu lista y tócale <b>Enviar</b>: aparecerá en tu TV en unos segundos.</p>
 
+  <div id="codeBox" class="hide">
+    <label for="code">Código del equipo</label>
+    <input id="code" placeholder="Ej: 7KQ29X" maxlength="6" autocapitalize="characters" autocomplete="off"
+           style="text-transform:uppercase;letter-spacing:6px;font-size:24px;text-align:center">
+    <p class="note" style="text-align:left;margin-top:8px">Lo ves en el TV en <b>Mis listas → Agregar desde el celular</b>, debajo del código QR.</p>
+  </div>
   <div id="form">
     <div class="tabs">
       <button type="button" id="tX" class="on">Xtream Codes</button>
@@ -62,11 +68,24 @@
 <script>
 // Clave y canal vienen en el QR (después del #, nunca se envían a ningún servidor)
 const P = new URLSearchParams(location.hash.slice(1));
-const TOPIC = P.get('t') || '', KEY = P.get('k') || '', MODE = P.get('c') || '';
+let TOPIC = P.get('t') || '', KEY = P.get('k') || '', MODE = P.get('c') || '';
+const PC = !TOPIC && !KEY; // abierta en el PC: se escribe el código del equipo
+async function sha256hex(txt){
+  const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt)));
+  return Array.from(h).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+// Mismo cálculo que hacen los equipos a partir del código
+async function fromCode(code){
+  KEY = await sha256hex('picksplay|'+code);
+  TOPIC = 'pp-' + (await sha256hex('picksplay-topic|'+code)).slice(0,20);
+}
 const $ = id => document.getElementById(id);
 let mode = 'xtream';
 function show(t, cls){ const m=$('msg'); m.className='msg '+cls; m.innerHTML=t; }
-if (!/^[A-Za-z0-9_-]{10,64}$/.test(TOPIC) || !/^[0-9a-f]{64}$/.test(KEY)) {
+if (PC) {
+  $('codeBox').classList.remove('hide');
+  $('sub').innerHTML = 'Escribe el <b>código que aparece en el TV</b> y los datos de la lista. Toca <b>Enviar</b> y aparecerá en el equipo en unos segundos.';
+} else if (!/^[A-Za-z0-9_-]{10,64}$/.test(TOPIC) || !/^[0-9a-f]{64}$/.test(KEY)) {
   $('form').classList.add('hide');
   show('Este enlace no es válido. Abre <b>📱 Agregar desde el celular</b> en PicksPlay y vuelve a escanear el código QR.', 'err');
 }
@@ -95,6 +114,9 @@ async function sealAes(obj){
 }
 async function seal(obj){
   if (MODE==='aes') return sealAes(obj);
+  return sealChacha(obj);
+}
+async function sealChacha(obj){
   const key=hex(KEY), nonce=crypto.getRandomValues(new Uint8Array(12));
   const ct=chacha(key,nonce,new TextEncoder().encode(JSON.stringify(obj)));
   const mk=await crypto.subtle.importKey('raw',key,{name:'HMAC',hash:'SHA-256'},false,['sign']);
@@ -110,12 +132,27 @@ $('send').onclick = async () => {
   if (mode==='xtream'){ o.host=v('host'); o.user=v('user'); o.pass=v('pass');
     if(!o.host||!o.user||!o.pass) return show('Completa servidor, usuario y contraseña.','err');
   } else { o.m3u=v('m3u'); if(!/^https?:\/\//i.test(o.m3u)) return show('Escribe un enlace M3U que empiece por http.','err'); }
+  let code='';
+  if (PC) {
+    code=$('code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if(code.length!==6) return show('Escribe el código de 6 letras que aparece en el TV.','err');
+    await fromCode(code);
+  }
   $('send').disabled=true; show('Enviando…','ok');
   try{
-    const r = await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:await seal(o)});
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    $('form').classList.add('hide');
-    show('✓ <b>Enviado.</b> Mira tu TV: la lista aparece en unos segundos.','ok');
+    // En modo PC no se sabe qué equipo es: se envían los dos formatos (Fire Stick/Android y Roku)
+    const bodies = PC ? [await sealChacha(o), await sealAes(o)] : [await seal(o)];
+    for (const b of bodies){
+      const r = await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:b});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+    }
+    if (PC) {
+      show('✓ <b>Enviado al equipo '+code+'.</b> Mira el TV: la lista aparece en unos segundos. Puedes escribir otro código para enviar a otro equipo.','ok');
+      $('send').disabled=false; $('code').value='';
+    } else {
+      $('form').classList.add('hide');
+      show('✓ <b>Enviado.</b> Mira tu TV: la lista aparece en unos segundos.','ok');
+    }
   }catch(e){ $('send').disabled=false; show('No se pudo enviar ('+e.message+'). Revisa el internet del celular e intenta otra vez.','err'); }
 };
 </script>
