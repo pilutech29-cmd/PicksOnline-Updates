@@ -17,6 +17,11 @@
   "musica": "",
   "publicidad": [
     {
+      "nombre": "Fiestas patronales · actividades 13-14 dic",
+      "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/banner-fiestas-actividades.mp4",
+      "hasta": "2026-12-14"
+    },
+    {
       "nombre": "Fiesta patronal · Nuestra Señora de la Original",
       "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/fiesta-original-2026.mp4",
       "hasta": "2026-12-15"
