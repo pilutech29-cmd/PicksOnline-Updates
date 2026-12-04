@@ -62,7 +62,7 @@
 <script>
 // Clave y canal vienen en el QR (después del #, nunca se envían a ningún servidor)
 const P = new URLSearchParams(location.hash.slice(1));
-const TOPIC = P.get('t') || '', KEY = P.get('k') || '';
+const TOPIC = P.get('t') || '', KEY = P.get('k') || '', MODE = P.get('c') || '';
 const $ = id => document.getElementById(id);
 let mode = 'xtream';
 function show(t, cls){ const m=$('msg'); m.className='msg '+cls; m.innerHTML=t; }
@@ -82,7 +82,19 @@ function block(k,ctr,n){const e=[0x61707865,0x3320646e,0x79622d32,0x6b206574];fo
 function chacha(k,n,d){const o=new Uint8Array(d.length);for(let i=0;i<d.length;i+=64){const f=block(k,1+i/64,n);for(let j=0;j<64&&i+j<d.length;j++)o[i+j]=d[i+j]^f[j];}return o;}
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 const b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s);};
+// Roku: AES-256-CBC + HMAC-SHA256 (paquete "SURCA2:")
+async function sealAes(obj){
+  const key=hex(KEY), iv=crypto.getRandomValues(new Uint8Array(16));
+  const ak=await crypto.subtle.importKey('raw',key,{name:'AES-CBC'},false,['encrypt']);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-CBC',iv},ak,new TextEncoder().encode(JSON.stringify(obj))));
+  const mk=await crypto.subtle.importKey('raw',key,{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const data=new Uint8Array(16+ct.length);data.set(iv);data.set(ct,16);
+  const tag=new Uint8Array(await crypto.subtle.sign('HMAC',mk,data)).slice(0,16);
+  const pkg=new Uint8Array(32+ct.length);pkg.set(iv);pkg.set(tag,16);pkg.set(ct,32);
+  return 'SURCA2:'+b64(pkg);
+}
 async function seal(obj){
+  if (MODE==='aes') return sealAes(obj);
   const key=hex(KEY), nonce=crypto.getRandomValues(new Uint8Array(12));
   const ct=chacha(key,nonce,new TextEncoder().encode(JSON.stringify(obj)));
   const mk=await crypto.subtle.importKey('raw',key,{name:'HMAC',hash:'SHA-256'},false,['sign']);
