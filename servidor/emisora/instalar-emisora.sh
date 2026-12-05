@@ -8,7 +8,7 @@ D=/opt/simititv/emisora
 echo "== Simití TV: instalando la emisora =="
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq ffmpeg nginx jq curl openssl fonts-dejavu-core >/dev/null
+apt-get install -y -qq ffmpeg nginx jq curl openssl bc fonts-dejavu-core >/dev/null
 mkdir -p "$D/videos" "$D/norm" "$D/marcos" /var/www/hls /etc/simititv
 for f in emitir-emisora.sh normalizar.sh sincronizar-emisora.sh; do curl -fsSL "$BASE/$f?t=$(date +%s)" -o "$D/$f"; done
 chmod +x "$D"/*.sh
@@ -28,10 +28,12 @@ if command -v ufw >/dev/null && ufw status | grep -q active; then ufw allow 'Ngi
 
 echo "== Bajando y preparando videos (puede tardar unos minutos la primera vez) =="
 "$D/sincronizar-emisora.sh" < /dev/null
-( crontab -l 2>/dev/null | grep -v sincronizar-emisora.sh; echo "*/30 * * * * $D/sincronizar-emisora.sh >> /var/log/simititv-emisora-sync.log 2>&1" ) | crontab -
+( crontab -l 2>/dev/null | grep -v -e sincronizar-emisora.sh -e 'restart simititv-emisora'
+  echo "*/30 * * * * $D/sincronizar-emisora.sh >> /var/log/simititv-emisora-sync.log 2>&1"
+  echo "57 3 * * * systemctl restart simititv-emisora   # reinicio diario de madrugada (la lista dura ~50 h)" ) | crontab -
 
 systemctl daemon-reload
-systemctl enable --now simititv-emisora
+systemctl enable simititv-emisora >/dev/null 2>&1; systemctl restart simititv-emisora
 sleep 15
 IP=$(curl -fsS https://api.ipify.org 2>/dev/null || hostname -I | awk '{print $1}')
 if systemctl is-active --quiet simititv-emisora && [ -s /var/www/hls/simiti.m3u8 ]; then
