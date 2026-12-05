@@ -46,7 +46,7 @@ systemctl enable --now fail2ban >/dev/null 2>&1 || true
 
 # Descargar la parrilla y revisar cada 30 minutos si hay videos nuevos
 "$DIR/sincronizar.sh"
-( crontab -l 2>/dev/null | grep -v sincronizar.sh; echo "*/30 * * * * $DIR/sincronizar.sh >> /var/log/simititv-sync.log 2>&1" ) | crontab -
+( crontab -l 2>/dev/null | grep -v sincronizar.sh || true; echo "*/30 * * * * $DIR/sincronizar.sh >> /var/log/simititv-sync.log 2>&1" ) | crontab -
 
 systemctl daemon-reload
 echo

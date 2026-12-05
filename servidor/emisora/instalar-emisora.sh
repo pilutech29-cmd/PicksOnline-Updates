@@ -28,7 +28,7 @@ if command -v ufw >/dev/null && ufw status | grep -q active; then ufw allow 'Ngi
 
 echo "== Bajando y preparando videos (puede tardar unos minutos la primera vez) =="
 "$D/sincronizar-emisora.sh" < /dev/null
-( crontab -l 2>/dev/null | grep -v -e sincronizar-emisora.sh -e 'restart simititv-emisora'
+( crontab -l 2>/dev/null | grep -v -e sincronizar-emisora.sh -e 'restart simititv-emisora' || true
   echo "*/30 * * * * $D/sincronizar-emisora.sh >> /var/log/simititv-emisora-sync.log 2>&1"
   echo "57 3 * * * systemctl restart simititv-emisora   # reinicio diario de madrugada (la lista dura ~50 h)" ) | crontab -
 
