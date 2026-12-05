@@ -599,6 +599,17 @@
       "titulo": "Festivales de Simití",
       "items": [
         {
+          "nombre": "4.° Festival Gastronómico del Bocachico 2026",
+          "tipo": "video",
+          "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/festival-bocachico-2026-cesar-navarro.mp4",
+          "imagen": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/simititv-img/festival-bocachico-2026-cesar-navarro.jpg",
+          "color": "#B45309",
+          "etiqueta": "NUEVO",
+          "detalle": "Así se vivió · Video: César Navarro",
+          "descripcion": "Así se vivió el 4.° Festival Gastronómico del Bocachico en Simití: la presentación, las invitaciones y nuestras matronas preparando el bocachico. Música: Las Mojigangas, folclor simiteño. Video: César Navarro.",
+          "whatsapp": "573052577821"
+        },
+        {
           "nombre": "Mercado Campesino 2026",
           "tipo": "nota",
           "imagen": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/simititv-img/mercado-campesino-29nov.jpg",
