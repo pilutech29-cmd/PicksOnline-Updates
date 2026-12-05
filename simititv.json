@@ -27,13 +27,13 @@
   "publicidad": [
     {
       "nombre": "4.° Festival del Bocachico",
-      "detalle": "5 y 6 de diciembre · Simití",
+      "detalle": "Así se está viviendo · Video: César Navarro",
       "imagen": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/simititv-img/banner-festival-bocachico.jpg",
       "color": "#B45309",
       "tipo": "video",
-      "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/festival-bocachico-2026.mp4",
-      "descripcion": "¡Simití te espera! 4.° Festival Gastronómico del Bocachico, el 5 y 6 de diciembre de 2026 en Simití: nuestras matronas, pescadores, emprendedores y familias son protagonistas de una tradición que nos llena de orgullo. Ven con tu familia. Video: Tatiana Guerra Pallares.",
-      "hasta": "2026-12-06"
+      "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/festival-bocachico-2026-cesar-navarro.mp4",
+      "descripcion": "Así se está viviendo el 4.° Festival Gastronómico del Bocachico en Simití, el 5 y 6 de diciembre de 2026: la presentación, las invitaciones y nuestras matronas preparando el bocachico. ¡Ven con tu familia! Música: Las Mojigangas, folclor simiteño. Video: César Navarro.",
+      "hasta": "2026-12-12"
     },
     {
       "nombre": "Mercado Campesino 2026",
