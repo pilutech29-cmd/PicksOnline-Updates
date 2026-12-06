@@ -599,6 +599,17 @@
       "titulo": "Festivales de Simití",
       "items": [
         {
+          "nombre": "Festival del Bocachico 2026 · Día 2",
+          "tipo": "video",
+          "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/festival-bocachico-2026-dia-2.mp4",
+          "imagen": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/simititv-img/festival-bocachico-2026-dia-2.jpg",
+          "color": "#B45309",
+          "etiqueta": "NUEVO",
+          "detalle": "Invitación y voces del segundo día · Video: César Navarro",
+          "descripcion": "El segundo día del 4.° Festival Gastronómico del Bocachico en Simití: la invitación, las matronas y cocineras contando cómo preparan el bocachico, y la fritura en vivo. Música: Las Mojigangas, folclor simiteño. Video: César Navarro.",
+          "whatsapp": "573052577821"
+        },
+        {
           "nombre": "4.° Festival Gastronómico del Bocachico 2026",
           "tipo": "video",
           "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/festival-bocachico-2026-cesar-navarro.mp4",
