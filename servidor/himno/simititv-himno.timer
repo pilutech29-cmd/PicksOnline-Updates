@@ -1,0 +1,10 @@
+[Unit]
+Description=Simití TV - himnos a las 6:00 a. m. y 6:00 p. m. (hora de Colombia)
+
+[Timer]
+OnCalendar=*-*-* 06,18:00:00 America/Bogota
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

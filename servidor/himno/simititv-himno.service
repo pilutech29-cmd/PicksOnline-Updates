@@ -1,0 +1,10 @@
+[Unit]
+Description=Simití TV - himnos de Colombia y Simití (6 a. m. y 6 p. m.)
+Conflicts=simititv-emisora.service
+
+[Service]
+Type=simple
+ExecCondition=/bin/sh -c '! systemctl is-active --quiet simititv-vivo'
+ExecStart=/opt/simititv/himno/emitir-himno.sh
+ExecStopPost=/usr/bin/systemctl start --no-block simititv-emisora
+Restart=no
