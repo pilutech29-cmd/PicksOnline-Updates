@@ -62,9 +62,21 @@ if [ -s marcos.ciclo ]; then
   for r in $(seq 1 "$REPM"); do cat marcos.ciclo >> marcos.nuevo; done
   tail -n 2 marcos.nuevo | head -n 1 >> marcos.nuevo
 fi
+# Marcos en un video de 25 fps (evita que la emisora se atrase y se pause cada 20 s)
+if [ -s marcos.ciclo ]; then
+  { cat marcos.ciclo; md5sum marcos/*.png 2>/dev/null; } | md5sum | cut -d' ' -f1 > marcos.sum.nuevo
+  if [ ! -s marcos.mp4 ] || ! cmp -s marcos.sum.nuevo marcos.sum; then
+    { cat marcos.ciclo; tail -n 2 marcos.ciclo | head -n 1; } > marcos.uno
+    ffmpeg -nostdin -loglevel error -y -f concat -safe 0 -i marcos.uno -vf "fps=25,scale=1280:720,format=yuv420p" \
+      -c:v libx264 -preset ultrafast -tune stillimage -g 250 marcos.tmp.mp4 \
+      && mv marcos.tmp.mp4 marcos.mp4 && mv marcos.sum.nuevo marcos.sum && MARCOS_CAMBIO=1
+  fi
+  rm -f marcos.sum.nuevo marcos.uno
+fi
 rm -f marcos.ciclo
 
 CAMBIO=0
+[ "${MARCOS_CAMBIO:-0}" = 1 ] && CAMBIO=1
 [ -s lista.nueva ] && { cmp -s lista.nueva lista.txt || { mv lista.nueva lista.txt; CAMBIO=1; }; }
 [ -s marcos.nuevo ] && { cmp -s marcos.nuevo marcos.txt || { mv marcos.nuevo marcos.txt; CAMBIO=1; }; }
 rm -f lista.nueva marcos.nuevo; mv parrilla.nueva parrilla.json

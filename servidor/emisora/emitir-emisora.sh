@@ -12,9 +12,11 @@ FILTRO="[1:v]fps=25,scale=1280:720,format=yuv420p[bg];\
 [b]drawbox=x=0:y=689:w=146:h=31:color=0xd32f2f:t=fill,\
 drawtext=fontfile=$F:text='SIMITÍ AL DÍA':fontsize=14:fontcolor=white:x=(146-tw)/2:y=698,\
 drawtext=fontfile=$F:text='%{localtime\:%I\\\\\\:%M %p}':fontsize=21:fontcolor=white:x=1186-tw/2:y=145-th/2[v]"
+# Marcos: video de 25 fps en bucle (si aún no existe, se usa la lista de imágenes)
+if [ -s "$D/marcos.mp4" ]; then MARCOS=(-re -stream_loop -1 -i "$D/marcos.mp4"); else MARCOS=(-re -f concat -safe 0 -i "$D/marcos.txt"); fi
 exec ffmpeg -nostdin -hide_banner -loglevel warning \
   -re -fflags +genpts -f concat -safe 0 -i "$D/lista.txt" \
-  -re -f concat -safe 0 -i "$D/marcos.txt" \
+  "${MARCOS[@]}" \
   -filter_complex "$FILTRO" -map "[v]" -map "[au]" \
   -c:v libx264 -preset veryfast -b:v 1500k -maxrate 1800k -bufsize 3000k -g 50 -keyint_min 50 -sc_threshold 0 \
   -c:a aac -b:a 128k -ar 44100 -ac 2 \
