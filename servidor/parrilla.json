@@ -1,9 +1,6 @@
 {
   "_instrucciones": "Videos propios (o con permiso escrito) que se emiten en bucle 24/7. musica = mp3/m4a de fondo con permiso, o vacío para silencio. EMISORA: publicidad = videos de anunciantes que entran cada 'cadaCuantos' videos, turnándose; 'desde'/'hasta' = primer y último día que sale. cintillo = textos que pasan abajo.",
   "videos": [
-    "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/festival-bocachico-2026-dia-2.mp4",
-    "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/festival-bocachico-2026-cesar-navarro.mp4",
-    "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/festival-bocachico-2026-voces-del-festival.mp4",
     "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/postal-atarraya-cesar.mp4",
     "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/postal-simiti-aereo-2.mp4",
     "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/postal-plaza-pila-iglesia.mp4",
@@ -90,23 +87,8 @@
       "hasta": "2026-12-15"
     },
     {
-      "nombre": "Festival del Bocachico",
-      "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/banner-festival-bocachico.mp4",
-      "hasta": "2026-12-06"
-    },
-    {
-      "nombre": "Festival del Bocachico · video",
-      "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/festival-bocachico-2026.mp4",
-      "hasta": "2026-12-05"
-    },
-    {
       "nombre": "Maurello's Coffe",
       "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/banner-maurellos.mp4"
-    },
-    {
-      "nombre": "Mercado Campesino",
-      "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/banner-mercado-campesino.mp4",
-      "hasta": "2026-11-29"
     },
     {
       "nombre": "D'Marol Gourmet",
@@ -117,7 +99,7 @@
       "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/banner-negocios.mp4"
     }
   ],
-  "cadaCuantos": 3,
+  "cadaCuantos": 2,
   "cintillo": [
     {
       "texto": "Bienvenidos a Simití TV, el canal de nuestro pueblo"
@@ -182,10 +164,6 @@
     {
       "texto": "Domingo 29 de noviembre: Mercado Campesino en la Plaza de mercado (PAS)",
       "hasta": "2026-11-29"
-    },
-    {
-      "texto": "4.º Festival Gastronómico del Bocachico · 5 y 6 de diciembre en Simití",
-      "hasta": "2026-12-06"
     },
     {
       "texto": "Festival del Pescador, 2.ª edición · sábado 30 de enero de 2027"
