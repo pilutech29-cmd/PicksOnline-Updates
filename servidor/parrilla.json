@@ -50,6 +50,11 @@
       "hasta": "2026-12-08"
     },
     {
+      "nombre": "Arroz con pollo y lomo ahumado · WhatsApp 317 655 88 11",
+      "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/banner-maurellos-arroz-lomo.mp4",
+      "hasta": "2026-12-17"
+    },
+    {
       "nombre": "Virgen de la Original · Novena Día 4 · Miércoles 9 de diciembre",
       "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/original-novena-09.mp4",
       "desde": "2026-12-08",
@@ -80,6 +85,11 @@
       "hasta": "2026-12-13"
     },
     {
+      "nombre": "Arroz con pollo y lomo ahumado · WhatsApp 317 655 88 11",
+      "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/banner-maurellos-arroz-lomo.mp4",
+      "hasta": "2026-12-17"
+    },
+    {
       "nombre": "Virgen de la Original · Novena Día 9 · Lunes 14 de diciembre",
       "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/original-novena-14.mp4",
       "desde": "2026-12-13",
@@ -106,6 +116,10 @@
   ],
   "cadaCuantos": 2,
   "cintillo": [
+    {
+      "texto": "Arroz con pollo y lomo ahumado · ¡Sabor casero que enamora! Haz tu pedido al WhatsApp 317 655 88 11",
+      "hasta": "2026-12-17"
+    },
     {
       "texto": "Bienvenidos a Simití TV, el canal de nuestro pueblo"
     },
