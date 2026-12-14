@@ -17,6 +17,11 @@
   "musica": "",
   "publicidad": [
     {
+      "nombre": "Arroz con pollo y lomo ahumado · WhatsApp 317 655 88 11",
+      "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/banner-maurellos-arroz-lomo.mp4",
+      "hasta": "2026-12-17"
+    },
+    {
       "nombre": "Fiestas patronales · actividades 13-14 dic",
       "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/rotacion/banner-fiestas-actividades.mp4",
       "hasta": "2026-12-14"

@@ -294,6 +294,14 @@
       "titulo": "Negocios del pueblo",
       "items": [
         {
+          "nombre": "Arroz con pollo y lomo ahumado",
+          "tipo": "foto",
+          "imagen": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/simititv-img/maurellos-arroz-lomo.jpg",
+          "detalle": "¡Haz tu pedido! · WhatsApp 317 655 88 11 · Simití",
+          "whatsapp": "573176558811",
+          "hasta": "2026-12-17"
+        },
+        {
           "nombre": "Conoce Maurello's Coffe",
           "tipo": "video",
           "url": "https://raw.githubusercontent.com/pilutech29-cmd/PicksOnline-Updates/main/servidor/videos/maurellos-coffe.mp4",
