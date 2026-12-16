@@ -142,9 +142,16 @@ $('send').onclick = async () => {
   try{
     // En modo PC no se sabe qué equipo es: se envían los dos formatos (Fire Stick/Android y Roku)
     const bodies = PC ? [await sealChacha(o), await sealAes(o)] : [await seal(o)];
+    // Se envía al buzón propio de PicksPlay (sin límites) y también al gratuito (ntfy.sh) para los equipos con versión anterior.
+    // Basta con que uno de los dos lo reciba.
+    const BUZONES = ['https://picksplay-buzon.ventaspicksonline.workers.dev/', 'https://ntfy.sh/'];
     for (const b of bodies){
-      const r = await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:b});
-      if(!r.ok) throw new Error('HTTP '+r.status);
+      let ok = false, err = '';
+      for (const u of BUZONES){
+        try { const r = await fetch(u+TOPIC,{method:'POST',body:b}); if (r.ok) ok = true; else err = err || ('HTTP '+r.status); }
+        catch(e){ err = err || e.message; }
+      }
+      if(!ok) throw new Error(err || 'sin conexión');
     }
     if (PC) {
       show('✓ <b>Enviado al equipo '+code+'.</b> Mira el TV: la lista aparece en unos segundos. Puedes escribir otro código para enviar a otro equipo.','ok');
